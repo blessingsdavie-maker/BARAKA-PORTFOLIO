@@ -575,7 +575,26 @@ img{ max-width: 100%; display:block; }
   margin-bottom: 14px;
 }
 
-.node__desc{ color: var(--muted); max-width: 620px; }
+.node__desc{
+  color: var(--muted);
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.node__desc li{
+  position: relative;
+  padding-left: 18px;
+}
+.node__desc li::before{
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.node:nth-of-type(2) .node__desc li::before{ color: var(--accent3); }
+.node:nth-of-type(3) .node__desc li::before{ color: var(--accent4); }
+.node:nth-of-type(4) .node__desc li::before{ color: var(--accent2); }
 
 /* ============================================================
    EDUCATION
@@ -667,6 +686,16 @@ img{ max-width: 100%; display:block; }
 }
 
 .recommendation-card__link:hover{ color: var(--accent2); }
+
+.recommendation-card__status{
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
 
 @media (max-width: 900px){
   .recommendations__grid{ grid-template-columns: 1fr; }

@@ -10,16 +10,38 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Baraka David — Portfolio">
 <meta property="og:description" content="Virtual Branch Manager and IT &amp; Academic Operations lead at ICS Technical College — a career timeline from network technician to branch leadership.">
-<meta property="og:image" content="BARAKA LOGO.jpeg">
+<meta property="og:image" content="https://YOUR-DOMAIN-HERE/assets/social-card.jpg">
+<meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Baraka David — Portfolio">
 <meta name="twitter:description" content="Virtual Branch Manager and IT &amp; Academic Operations lead at ICS Technical College.">
-<meta name="twitter:image" content="BARAKA LOGO.jpeg">
+<meta name="twitter:image" content="https://YOUR-DOMAIN-HERE/assets/social-card.jpg">
+
+<!-- TODO: once this is live, replace YOUR-DOMAIN-HERE above and below with the real hosted URL -->
+<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/avatar-monogram.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Baraka David",
+  "jobTitle": "Virtual Branch Manager",
+  "worksFor": { "@type": "CollegeOrUniversity", "name": "ICS Technical College" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Eldoret National Polytechnic" },
+  "email": "mailto:blessingsdavie@gmail.com",
+  "telephone": "+254721516270",
+  "image": "https://YOUR-DOMAIN-HERE/assets/avatar-monogram.png"
+}
+</script>
 </head>
 <body>
 
@@ -41,7 +63,7 @@
 <nav class="nav">
   <a href="#top" class="nav__logo" id="logoTrigger" title="Click to upload a JPG, JPEG, or PNG photo" role="button" aria-controls="photoInput" tabindex="0">
     <span class="nav__logo-ring">
-      <img id="profileImg" src="BARAKA LOGO.jpeg" alt="Baraka David" class="nav__logo-img" width="40" height="40" decoding="async" style="display:block;">
+      <img id="profileImg" src="assets/avatar-monogram.png" alt="Baraka David" class="nav__logo-img" width="40" height="40" decoding="async" style="display:block;">
       <span id="profileInitials" class="nav__logo-initials" style="display:none;">BD</span>
     </span>
     <span class="nav__name">Baraka<span class="accent">.</span>David</span>
@@ -149,7 +171,11 @@
           </div>
           <h3 class="node__role">Virtual Branch Manager</h3>
           <p class="node__org">ICS Technical College</p>
-          <p class="node__desc">Managing a fully virtual branch of the college: 8 lecturers and 250 students studying remotely. Responsible for day-to-day operations, academic delivery, and keeping the virtual campus running at full uptime.</p>
+          <ul class="node__desc">
+            <li>Runs a fully virtual branch — 8 lecturers, 250 students studying remotely</li>
+            <li>Owns day-to-day operations and academic delivery</li>
+            <li>Keeps the virtual campus running at full uptime</li>
+          </ul>
         </div>
       </div>
 
@@ -165,7 +191,10 @@
           </div>
           <h3 class="node__role">Internal Academic Quality Assurance</h3>
           <p class="node__org">ICS Technical College</p>
-          <p class="node__desc">Supervised 46 lecturers to ensure classroom delivery met institutional standards. Planned and oversaw school social and academic events across the calendar.</p>
+          <ul class="node__desc">
+            <li>Supervised 46 lecturers to ensure classroom delivery met institutional standards</li>
+            <li>Planned and oversaw school social and academic events across the calendar</li>
+          </ul>
         </div>
       </div>
 
@@ -181,7 +210,10 @@
           </div>
           <h3 class="node__role">IT &amp; HR Assistant</h3>
           <p class="node__org">ICS Technical College</p>
-          <p class="node__desc">Assisted HR in maintaining staff records within the system. Maintained core HR systems including network infrastructure and computer maintenance, employed on a full-time basis.</p>
+          <ul class="node__desc">
+            <li>Assisted HR in maintaining staff records within the system</li>
+            <li>Maintained core HR systems, including network infrastructure and computer maintenance (full-time)</li>
+          </ul>
         </div>
       </div>
 
@@ -196,7 +228,11 @@
           </div>
           <h3 class="node__role">IT &amp; HR Assistant Intern</h3>
           <p class="node__org">ICS Technical College</p>
-          <p class="node__desc">Entry point into the institution. Assisted HR in maintaining staff data, supported network upkeep and general computer maintenance across departments.</p>
+          <ul class="node__desc">
+            <li>Entry point into the institution</li>
+            <li>Assisted HR in maintaining staff data</li>
+            <li>Supported network upkeep and general computer maintenance across departments</li>
+          </ul>
         </div>
       </div>
 
@@ -222,23 +258,25 @@
     <h2 class="section__title">Letters of support across my roles</h2>
     <p class="section__sub">Attach recommendation letters for the positions below so they appear here as downloadable references.</p>
 
+    <!-- When a letter file is ready, replace that card's <span class="recommendation-card__status">
+         with: <a href="your-file.pdf" download class="recommendation-card__link">View Letter</a> -->
     <div class="recommendations__grid">
       <div class="recommendation-card">
         <h3>Virtual Branch Manager</h3>
         <p>Recommendation letter for leadership, academic operations, and branch oversight.</p>
-        <a href="" download class="recommendation-card__link">Attach / Update Letter</a>
+        <span class="recommendation-card__status">○ AWAITING SIGNAL — letter not yet attached</span>
       </div>
 
       <div class="recommendation-card">
         <h3>Quality Assurance</h3>
         <p>Recommendation letter for academic quality, supervision, and institutional standards.</p>
-        <a href="" download class="recommendation-card__link">Attach / Update Letter</a>
+        <span class="recommendation-card__status">○ AWAITING SIGNAL — letter not yet attached</span>
       </div>
 
       <div class="recommendation-card">
         <h3>HR &amp; IT Assistant</h3>
         <p>Recommendation letter for technical support, systems maintenance, and HR coordination.</p>
-        <a href="" download class="recommendation-card__link">Attach / Update Letter</a>
+        <span class="recommendation-card__status">○ AWAITING SIGNAL — letter not yet attached</span>
       </div>
     </div>
   </section>
@@ -253,7 +291,7 @@
       <a href="Baraka_David_CV.docx" download class="dl-card dl-card--primary">
         <span class="dl-card__icon">⇩</span>
         <span class="dl-card__title">Full CV</span>
-        <span class="dl-card__meta">.DOCX — updated Jul 2026</span>
+        <span class="dl-card__meta">.DOCX — updated Aug 2026</span>
       </a>
 
       <div class="dl-card dl-card--placeholder">

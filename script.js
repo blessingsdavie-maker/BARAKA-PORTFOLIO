@@ -7,6 +7,11 @@ const photoInput = document.getElementById('photoInput');
 const profileImg = document.getElementById('profileImg');
 const profileInitials = document.getElementById('profileInitials');
 
+profileImg.addEventListener('error', () => {
+  profileImg.style.display = 'none';
+  profileInitials.style.display = 'block';
+});
+
 logoTrigger.addEventListener('click', (e) => {
   e.preventDefault();
   photoInput.click();
