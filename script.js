@@ -85,8 +85,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMobileNav();
 });
 
-// ---- Scroll reveal for career nodes and cards ----
-const revealTargets = document.querySelectorAll('.node, .dl-card, .contact__item, .edu-card');
+// ---- Scroll reveal for dl-cards, contact items, education card ----
+const revealTargets = document.querySelectorAll('.dl-card, .contact__item, .edu-card');
 
 revealTargets.forEach(el => {
   el.style.opacity = '0';
@@ -105,6 +105,55 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 revealTargets.forEach(el => observer.observe(el));
+
+// ---- Career nodes: a signal pulse travels down the wire from the node
+//      above, then that node's card reveals — like the next node coming online ----
+const nodeEls = Array.from(document.querySelectorAll('.node'));
+
+nodeEls.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+});
+
+function setWireLengths(){
+  document.querySelectorAll('.node__wire').forEach(wire => {
+    wire.style.setProperty('--wire-h', `${wire.getBoundingClientRect().height}px`);
+  });
+}
+setWireLengths();
+window.addEventListener('resize', setWireLengths, { passive: true });
+window.addEventListener('load', setWireLengths);
+
+const nodeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const node = entry.target;
+    const index = nodeEls.indexOf(node);
+    const prevWire = index > 0 ? nodeEls[index - 1].querySelector('.node__wire') : null;
+
+    const reveal = () => {
+      node.style.opacity = '1';
+      node.style.transform = 'translateY(0)';
+    };
+
+    if (prevWire && !prefersReducedMotion) {
+      setWireLengths(); // re-measure in case layout shifted before this fired
+      prevWire.classList.add('node__wire--pulse');
+      prevWire.addEventListener('animationend', () => {
+        prevWire.classList.remove('node__wire--pulse');
+      }, { once: true });
+      setTimeout(reveal, 260); // card lights up just after the pulse arrives
+    } else {
+      reveal();
+    }
+
+    nodeObserver.unobserve(node);
+  });
+}, { threshold: 0.15 });
+
+nodeEls.forEach(el => nodeObserver.observe(el));
 
 // ---- Smooth active-link highlight on scroll ----
 const navLinks = document.querySelectorAll('.nav__links a');

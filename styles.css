@@ -500,6 +500,7 @@ img{ max-width: 100%; display:block; }
 .node:nth-of-type(4) .node__dot{ border-color: var(--accent2); }
 
 .node__wire{
+  position: relative;
   flex: 1;
   width: 2px;
   background: repeating-linear-gradient(
@@ -513,6 +514,43 @@ img{ max-width: 100%; display:block; }
 @keyframes wire-flow{
   from{ background-position: 0 0; }
   to{ background-position: 0 24px; }
+}
+
+/* ---- traveling signal pulse: fires once as the next node scrolls into view ---- */
+.node__pulse{
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px 2px var(--accent), 0 0 24px 6px rgba(53,224,176,.4);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* pulse color follows the node the wire belongs to, same as its dot/org color */
+.node:nth-of-type(2) .node__pulse{
+  background: var(--accent3);
+  box-shadow: 0 0 10px 2px var(--accent3), 0 0 24px 6px rgba(124,140,255,.4);
+}
+.node:nth-of-type(3) .node__pulse{
+  background: var(--accent4);
+  box-shadow: 0 0 10px 2px var(--accent4), 0 0 24px 6px rgba(76,195,255,.4);
+}
+
+.node__wire--pulse .node__pulse{
+  animation: pulse-travel 900ms cubic-bezier(.34,.04,.22,1) both;
+}
+
+@keyframes pulse-travel{
+  0%   { opacity: 0; transform: translateY(-4px) scale(.5); }
+  10%  { opacity: 1; transform: translateY(0) scale(1); }
+  86%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(var(--wire-h, 200px)) scale(.7); }
 }
 
 .node__card{
